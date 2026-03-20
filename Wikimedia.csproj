@@ -185,14 +185,9 @@
     <Content Include="Web.Release.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
-    <Content Include="Views\Web.config" />
-    <Content Include="Views\_ViewStart.cshtml" />
-    <Content Include="Views\Shared\Error.cshtml" />
-    <Content Include="Views\Shared\_Layout.cshtml" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
-    <Content Include="App_Code\Helper.cshtml" />
     <Content Include="App_Data\Events.json" />
     <Content Include="App_Data\Logins.json" />
     <Content Include="App_Data\Medias.json" />
@@ -200,18 +195,36 @@
     <Content Include="App_Data\RenewPasswordCommands.json" />
     <Content Include="App_Data\UnverifiedEmails.json" />
     <Content Include="App_Data\Users.json" />
+    <Content Include="App_Code\Helper.cshtml" />
     <None Include="packages.config" />
-    <Content Include="Views\Shared\_header.cshtml" />
+    <None Include="Properties\PublishProfiles\Wikimedia - Web Deploy.pubxml" />
+    <Content Include="Views\Accounts\EditProfil.cshtml" />
+    <Content Include="Views\Accounts\EventsJournal.cshtml" />
+    <Content Include="Views\Accounts\GetEventsList.cshtml" />
+    <Content Include="Views\Accounts\GetLoginsList.cshtml" />
+    <Content Include="Views\Accounts\GetUsers.cshtml" />
+    <Content Include="Views\Accounts\Login.cshtml" />
+    <Content Include="Views\Accounts\LoginsJournal.cshtml" />
+    <Content Include="Views\Accounts\ManageUsers.cshtml" />
+    <Content Include="Views\Accounts\ProfilForm.cshtml" />
+    <Content Include="Views\Accounts\RenewPassword.cshtml" />
+    <Content Include="Views\Accounts\RenewPasswordCommand.cshtml" />
+    <Content Include="Views\Accounts\Subscribe.cshtml" />
     <Content Include="Views\Medias\About.cshtml" />
-    <Content Include="Views\Medias\MediaForm.cshtml" />
     <Content Include="Views\Medias\Create.cshtml" />
     <Content Include="Views\Medias\Details.cshtml" />
     <Content Include="Views\Medias\Edit.cshtml" />
+    <Content Include="Views\Medias\GetMediaDetails.cshtml" />
     <Content Include="Views\Medias\GetMedias.cshtml" />
     <Content Include="Views\Medias\GetMediasCategoriesList.cshtml" />
     <Content Include="Views\Medias\List.cshtml" />
-    <None Include="Properties\PublishProfiles\Wikimedia - Web Deploy.pubxml" />
-    <Content Include="Views\Medias\GetMediaDetails.cshtml" />
+    <Content Include="Views\Medias\MediaForm.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_header.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <None Include="Properties\PublishProfiles\Wikimedia20260319232923 - Web Deploy.pubxml" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

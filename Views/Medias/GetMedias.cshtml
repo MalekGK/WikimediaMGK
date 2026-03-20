@@ -1,24 +1,54 @@
 ﻿@model IEnumerable<Models.Media>
 
+@{
+    Models.User connectedUser = Models.User.ConnectedUser;
+}
+
 @if (Model.Count() != 0)
 {
     foreach (var media in Model)
     {
-        <div class="mediaLayout">
-            <a href="/Medias/Details/@media.Id" title="Voir les détails de @media.Title" style="text-decoration:none; width:100% !important">
-                <div class="mediaThumbnail" 
-                     style="background-image:url('https://img.youtube.com/vi/@media.YoutubeId/mqdefault.jpg');">
-                </div>
-            </a>
+        int ownerId;
+        if (!string.IsNullOrEmpty(media.OwnerId) && int.TryParse(media.OwnerId, out ownerId))
+        {
+            Models.User user = DAL.DB.Users.Get(ownerId);
+            if (user != null)
+            {
+                <div class="mediaLayout">
+                    <a href="/Medias/Details/@media.Id" title="Voir les détails de @media.Title"
+                       style="text-decoration: none; width: 100% !important;">
+                        <div class="mediaThumbnail"
+                             style="background-image: url('https://img.youtube.com/vi/@media.YoutubeId/mqdefault.jpg');
+                                    padding: 6px;
+                                    display: flex;
+                                    flex-flow: row-reverse">
+                            <div class="UserSmallAvatar transparent" style="background-image: url('@user.Avatar'); border:0.1px solid white;"
+                                 title="Ajouté par @user.Name">
+                            </div>
 
-            <div class="ellipsis" style="margin-left: 4px; margin-right: 4px; font-size: 0.8em; font-weight: bold">
-                @media.Title
-            </div>
-            <div style="margin-left: 4px; color: gray; font-size: 0.65em">@media.Category <br /> @Helper.When(media.PublishDate) </div>
-        </div>
+                            @if (media.Shared && connectedUser != null &&
+                                (connectedUser.IsAdmin || (connectedUser.CanWrite && media.OwnerId == connectedUser.Id.ToString())))
+                            {
+                                <div class="UserSmallAvatar transparent" style="background-image: url('/Content/ui-images/shared.png'); margin-right:6px;"
+                                     title="Partagée">
+
+                                </div>
+                            }
+                        </div>
+                    </a>
+
+                    <div class="ellipsis" style="margin-left: 4px; margin-right: 4px; font-size: 0.8em; font-weight: bold">
+                        @media.Title
+                    </div>
+                    <div style="margin-left: 4px; color: gray; font-size: 0.65em">
+                        @media.Category <br /> @Helper.When(media.PublishDate)
+                    </div>
+                </div>
+            }
+        }
     }
 }
 else
 {
-    <h3>Aucun résulat</h3>
+    <h3>Aucun résultat</h3>
 }

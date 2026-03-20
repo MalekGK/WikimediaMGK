@@ -4,6 +4,7 @@
     bool search = Session["Search"] != null ? (bool)Session["Search"] : false;
     string searchString = Session["SearchString"] != null ? (string)Session["SearchString"] : "";
     int currentMediaId = Session["CurrentMediaId"] != null ? (int)Session["CurrentMediaId"] : 0;
+    int currentMediaOwnerId = Session["CurrentMediaOwnerId"] != null ? (int)Session["CurrentMediaOwnerId"] : 0;
     string currentMediaTitle = Session["currentMediaTitle"] != null ? (string)Session["currentMediaTitle"] : "";
     string selectedCategory = Session["CurrentSelectedCategory"] != null ? (string)Session["CurrentSelectedCategory"] : "";
     bool sortByTitle = Session["SortByTitle"] != null ? (bool)Session["SortByTitle"] : true;
@@ -13,6 +14,7 @@
     bool SearchAscending = Session["SortAscending"] != null ? (bool)Session["SortAscending"] : true;
 
     bool userConnected = Models.User.ConnectedUser != null;
+    User connectedUser = Models.User.ConnectedUser;
     bool userIsAdmin = userConnected ? Models.User.ConnectedUser.IsAdmin : false;
     bool userCanWrite = userConnected ? Models.User.ConnectedUser.CanWrite : false;
 
@@ -121,11 +123,13 @@
                 break;
             case "details":
                 <div id="mainMenuPanel" class="menu">
-                    <a href="/@controller/Edit" class="cmdIcon fa fa-pen-to-square" title="Modifier..."></a>
-                    <i class="cmdIcon fa fa-trash-can"
-                       title="Effacer"
-                       onclick="bootbox.confirm(`<b style=color:red>Effacer le Media : </b><h3>@currentMediaTitle?</h3>`, function(result){ if (result) window.location = '/@controller/Delete'; })">
-                    </i>
+                    @if (userIsAdmin || (connectedUser.Id == currentMediaOwnerId && userCanWrite)) {
+                        <a href="/@controller/Edit" class="cmdIcon fa fa-pen-to-square" title="Modifier..."></a>
+                        <i class="cmdIcon fa fa-trash-can"
+                           title="Effacer"
+                           onclick="bootbox.confirm(`<b style=color:red>Effacer le Media : </b><h3>@currentMediaTitle?</h3>`, function(result){ if (result) window.location = '/@controller/Delete'; })">
+                        </i>
+                    }
                     <a href="/@controller/List" class="cmdIcon fa fa-square-xmark" title="retour"></a>
                 </div>
                 break;

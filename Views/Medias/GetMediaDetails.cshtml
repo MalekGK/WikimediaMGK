@@ -1,5 +1,17 @@
 ﻿@model Models.Media
 
+@{
+    Models.User connectedUser = Models.User.ConnectedUser;
+
+    int ownerId;
+    Models.User owner = null;
+    if (!string.IsNullOrEmpty(Model.OwnerId) && int.TryParse(Model.OwnerId, out ownerId))
+    {
+        owner = DAL.DB.Users.Get(ownerId);
+    }
+}
+
+
 @if (Model != null)
 {
     <dl>
@@ -28,5 +40,21 @@
             @Helper.When(Model.PublishDate)
         </dd>
 
+        <dt>
+            Ajouté par
+        </dt>
+
+        <dd style="display: flex; align-items: center;">
+            <div class="UserSmallAvatar transparent"
+                 style="background-image: url('@owner.Avatar'); display: inline-block; border: 0.1px solid white;">
+            </div>
+            <span style="margin-left: 8px;">@owner.Name</span>
+        </dd>
+
     </dl>
+}
+
+else
+{ // Montrer à un non-propriétaire de niveau 2 et en-dessous
+    <h2 style="color:red">Cette vidéo n'est plus partagée...</h2>
 }
